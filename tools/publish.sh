@@ -31,6 +31,7 @@ git checkout -q -B main origin/main
 git reset -q --hard origin/main
 
 python3 tools/build_data.py
+python3 tools/fetch_reddit.py || true
 
 git add data sitemap.xml
 if git diff --cached --quiet; then

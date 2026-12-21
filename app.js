@@ -1385,11 +1385,29 @@ function extractMediaFromPost(p) {
   });
 }
 
+// Reddit refuses anonymous requests now, so the publisher on the home server copies
+// the posts into data/reddit-posts.json (same listing shape). Read that first and
+// only try Reddit directly if the copy is missing.
+async function fetchRedditListing() {
+  const sources = [
+    'data/reddit-posts.json',
+    `https://www.reddit.com/user/${encodeURIComponent(REDDIT_USERNAME)}/submitted.json?limit=${REDDIT_FETCH_LIMIT}&raw_json=1`,
+  ];
+  let lastErr = null;
+  for (const url of sources) {
+    try {
+      const resp = await fetch(url, { cache: 'no-store' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${url}`);
+      const json = await resp.json();
+      if (json && json.data && Array.isArray(json.data.children) && json.data.children.length) return json;
+      throw new Error(`no posts in ${url}`);
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('no Reddit source');
+}
+
 async function fetchRedditReports() {
-  const url = `https://www.reddit.com/user/${encodeURIComponent(REDDIT_USERNAME)}/submitted.json?limit=${REDDIT_FETCH_LIMIT}&raw_json=1`;
-  const resp = await fetch(url, { cache: 'no-store' });
-  if (!resp.ok) throw new Error(`Reddit HTTP ${resp.status}`);
-  const json = await resp.json();
+  const json = await fetchRedditListing();
   const posts = (json && json.data && json.data.children ? json.data.children : []).map(c => c && c.data).filter(Boolean);
 
   const reports = [];
