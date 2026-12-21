@@ -1260,7 +1260,10 @@ function syncShareURLFromState() {
 // the rest of the app still works.
 const REDDIT_USERNAME = "stevenglasford"; // change if needed
 const REDDIT_FETCH_LIMIT = 100;
-const REDDIT_REPORT_TITLE_RE = /^(?:Ice Report|Final ice report|Chain of Lakes Ice Report|Minneapolis Chain of Lakes Ice Report|Minneapolis Frozen Lakes Report|Frozen Lakes Report)\b/i;
+// Report titles changed over the years ("Ice Report ...", "Chain of Lakes Ice Report ...",
+// "Minneapolis Frozen Lakes Report ...", "Frozen Lake Report ..."). Match the name anywhere in the
+// title, singular or plural, so a new wording does not silently hide the latest report.
+const REDDIT_REPORT_TITLE_RE = /\b(?:frozen\s+lakes?(?:\s+report)?|ice\s+report)\b/i;
 
 function normalizeDashOrSlashDateToDash(s) {
   // Accept 12-31-2025 or 12/31/2025 -> 12-31-2025 (no leading zeros requirement)
@@ -1273,11 +1276,35 @@ function normalizeDashOrSlashDateToDash(s) {
   return `${mm}-${dd}-${yyyy}`;
 }
 
-function extractDashDateFromTitle(title) {
-  // Finds first MM-DD-YYYY or MM/DD/YYYY in a title
-  if (!title) return "";
-  const m = String(title).match(/(\d{1,2}[\/-]\d{1,2}[\/-]\d{4})/);
-  return m ? (normalizeDashOrSlashDateToDash(m[1]) || "") : "";
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
+
+function extractDashDateFromTitle(title, createdUtc) {
+  // The report date as M-D-YYYY. Accepts 12-21-2026, 12/21/2026, 12.21.2026, 12/21/26,
+  // 2026-12-21, "December 21, 2026", "Dec 21 2026", "21 December 2026", and a bare
+  // "12/21" or "Dec 21" (year from when the post was made). Falls back to the post's own
+  // date (Minneapolis time), so a report with no date in its title is still listed.
+  const t = String(title || "");
+  const posted = createdUtc ? new Date(createdUtc * 1000) : null;
+  const postedParts = posted ? new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "numeric", day: "numeric" })
+    .formatToParts(posted).reduce((o, x) => (o[x.type] = x.value, o), {}) : null;
+  const ok = (m, d, y) => (m >= 1 && m <= 12 && d >= 1 && d <= 31 && y >= 2000 && y <= 2100) ? `${m}-${d}-${y}` : "";
+  const fullYear = y => (y < 100 ? 2000 + y : y);
+  const guessYear = (m) => {
+    if (!postedParts) return 0;
+    let y = Number(postedParts.year);
+    if (m === 12 && Number(postedParts.month) === 1) y -= 1;      // "Dec 31" posted on Jan 1
+    return y;
+  };
+  let m;
+  if ((m = t.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/))) return ok(+m[2], +m[3], +m[1]);
+  if ((m = t.match(/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})\b/))) return ok(+m[1], +m[2], fullYear(+m[3]));
+  const mon = "(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\\.?";
+  if ((m = t.match(new RegExp(`\\b${mon}\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\\b`, "i")))) return ok(MONTHS[m[1].toLowerCase()], +m[2], +m[3]);
+  if ((m = t.match(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+${mon},?\\s+(\\d{4})\\b`, "i")))) return ok(MONTHS[m[2].toLowerCase()], +m[1], +m[3]);
+  if ((m = t.match(new RegExp(`\\b${mon}\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b`, "i")))) { const mm = MONTHS[m[1].toLowerCase()]; return ok(mm, +m[2], guessYear(mm)); }
+  if ((m = t.match(/\b(\d{1,2})\/(\d{1,2})\b/))) return ok(+m[1], +m[2], guessYear(+m[1]));
+  if (postedParts) return ok(Number(postedParts.month), Number(postedParts.day), Number(postedParts.year));
+  return "";
 }
 
 function ensureReportsUI() {
@@ -1369,7 +1396,7 @@ async function fetchRedditReports() {
   for (const p of posts) {
     const title = p.title || '';
     if (!REDDIT_REPORT_TITLE_RE.test(title)) continue;
-    const date = extractDashDateFromTitle(title);
+    const date = extractDashDateFromTitle(title, p.created_utc);
     if (!date) continue;
     reports.push({
       date,
