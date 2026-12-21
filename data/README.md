@@ -2,7 +2,7 @@
 
 Ice thickness measured by hand through drilled holes on the lakes, ponds, channels and lagoons of Minneapolis, Minnesota, USA. Measurements are taken about weekly while the ice lasts, at several holes per lake. One row is one hole on one day.
 
-- Coverage: 2024-12-26 to 2026-12-21, 1253 observations, seasons 2024-25, 2025-26, 2026-27.
+- Coverage: 2024-12-26 to 2026-12-21, 1261 observations, seasons 2024-25, 2025-26, 2026-27.
 - Licence: public domain (CC0 1.0). Use it for anything; credit is appreciated, not required.
 - Suggested citation: Minneapolis Frozen Lakes Report, ice thickness measurements, https://freeze.glasford.io/data/
 - These are spot measurements at single drilled holes. Ice thickness varies a great deal over short distances and changes from day to day; a measurement here does not mean the ice is safe anywhere, including at the same spot later. Nothing in this dataset is safety advice.
