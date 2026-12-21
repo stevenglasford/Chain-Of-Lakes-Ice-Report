@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://freeze.glasford.io/</loc></url>
-  <url><loc>https://freeze.glasford.io/data/</loc></url>
+  <url><loc>https://freeze.glasford.io/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeze.glasford.io/data/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://freeze.glasford.io/llms.txt</loc></url>
-  <url><loc>https://freeze.glasford.io/data/summary.md</loc></url>
+  <url><loc>https://freeze.glasford.io/data/summary.md</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://freeze.glasford.io/data/README.md</loc></url>
-  <url><loc>https://freeze.glasford.io/data/latest.json</loc></url>
-  <url><loc>https://freeze.glasford.io/data/ice-thickness.csv</loc></url>
-  <url><loc>https://freeze.glasford.io/data/ice-thickness.json</loc></url>
-  <url><loc>https://freeze.glasford.io/data/ice-thickness.ndjson</loc></url>
-  <url><loc>https://freeze.glasford.io/data/ice-thickness.geojson</loc></url>
-  <url><loc>https://freeze.glasford.io/data/datapackage.json</loc></url>
-  <url><loc>https://freeze.glasford.io/data/lakes.csv</loc></url>
-  <url><loc>https://freeze.glasford.io/data/seasons.csv</loc></url>
+  <url><loc>https://freeze.glasford.io/data/latest.json</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeze.glasford.io/data/ice-thickness.csv</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeze.glasford.io/data/ice-thickness.json</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeze.glasford.io/data/ice-thickness.ndjson</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeze.glasford.io/data/ice-thickness.geojson</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeze.glasford.io/data/datapackage.json</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeze.glasford.io/data/lakes.csv</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeze.glasford.io/data/seasons.csv</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://freeze.glasford.io/data/seasons/2024-25.csv</loc><lastmod>2025-03-11</lastmod></url>
+  <url><loc>https://freeze.glasford.io/data/seasons/2025-26.csv</loc><lastmod>2026-03-11</lastmod></url>
+  <url><loc>https://freeze.glasford.io/data/seasons/2026-27.csv</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

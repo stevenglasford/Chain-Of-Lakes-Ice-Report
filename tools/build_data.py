@@ -856,6 +856,30 @@ def build_files(obs, problems):
     return files
 
 
+SITE = "https://freeze.glasford.io"
+
+
+def build_sitemap(obs, seasons):
+    """sitemap.xml with lastmod = the newest observation each URL contains, so it is deterministic
+    and changes exactly when the data does (search engines recrawl what changed)."""
+    last = obs[-1]["date"]
+    by_season = {}
+    for o in obs:
+        by_season[o["season"]] = max(by_season.get(o["season"], ""), o["date"])
+    urls = [("/", last), ("/data/", last), ("/llms.txt", None), ("/data/summary.md", last),
+            ("/data/README.md", None), ("/data/latest.json", last), ("/data/ice-thickness.csv", last),
+            ("/data/ice-thickness.json", last), ("/data/ice-thickness.ndjson", last),
+            ("/data/ice-thickness.geojson", last), ("/data/datapackage.json", last),
+            ("/data/lakes.csv", last), ("/data/seasons.csv", last)]
+    urls += [("/data/seasons/%s.csv" % s["season"], by_season.get(s["season"])) for s in seasons]
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u, d in urls:
+        out.append("  <url><loc>%s%s</loc>%s</url>" % (SITE, u, "<lastmod>%s</lastmod>" % d if d else ""))
+    out.append("</urlset>")
+    return "\n".join(out) + "\n"
+
+
 # ------------------------------------------------------------------ main ---
 
 def read_source(source):
@@ -944,6 +968,9 @@ def main(argv=None):
         print("ok: %d observations, %s to %s; nothing written" % (len(obs), obs[0]["date"], obs[-1]["date"]))
         return 0
     changed = write(args.out, files)
+    root = os.path.dirname(os.path.abspath(args.out))
+    if os.path.exists(os.path.join(root, "robots.txt")):          # only in the site repo, not in tests
+        changed += write(root, {"sitemap.xml": build_sitemap(obs, build_seasons(obs))})
     print("%d observations, %s to %s; %s" % (
         len(obs), obs[0]["date"], obs[-1]["date"],
         ("updated " + ", ".join(changed)) if changed else "no change"))

@@ -32,7 +32,7 @@ git reset -q --hard origin/main
 
 python3 tools/build_data.py
 
-git add data
+git add data sitemap.xml
 if git diff --cached --quiet; then
   exit 0
 fi
@@ -43,3 +43,15 @@ git -c user.name="Minneapolis Frozen Lakes Report (data export)" \
     commit -q -m "data: $N observations through $LAST"
 git push -q origin main
 echo "$(date -Is) published: $N observations through $LAST"
+
+# Tell search engines that use IndexNow (Bing, Yandex, Seznam, Naver...; Bing also feeds
+# ChatGPT search and Copilot) which pages changed. Google reads sitemap.xml instead.
+# The key is public by design: it only proves this site asked, and lives at /<key>.txt.
+KEY=e5934da26b9a828e8ec85d2187a9c3e3
+URLS='["https://freeze.glasford.io/","https://freeze.glasford.io/data/","https://freeze.glasford.io/data/latest.json","https://freeze.glasford.io/data/ice-thickness.csv","https://freeze.glasford.io/data/summary.md","https://freeze.glasford.io/sitemap.xml"]'
+S=$(python3 -c "import json;print(json.load(open('data/manifest.json'))['seasons'][-1])")
+URLS=${URLS%]},\"https://freeze.glasford.io/data/seasons/$S.csv\"]
+curl -s -o /dev/null -w "$(date -Is) indexnow: HTTP %{http_code}\n" --max-time 30 \
+  -H "Content-Type: application/json; charset=utf-8" \
+  --data "{\"host\":\"freeze.glasford.io\",\"key\":\"$KEY\",\"keyLocation\":\"https://freeze.glasford.io/$KEY.txt\",\"urlList\":$URLS}" \
+  https://api.indexnow.org/indexnow || echo "$(date -Is) indexnow: failed (harmless)"
