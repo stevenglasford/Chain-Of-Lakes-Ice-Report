@@ -21282,5 +21282,22 @@
   "open_water": false,
   "comment": "Ice thickness unknown due to inaccessibility",
   "flags": ""
+ },
+ {
+  "id": "mfl-9fcf17d50bb6",
+  "season": "2026-27",
+  "date": "2026-12-21",
+  "time": "",
+  "lake": "Powderhorn Lake",
+  "lake_code": "PO",
+  "latitude": 44.94112,
+  "longitude": -93.25538,
+  "thickness_mm": 93,
+  "thickness_in": 3.66,
+  "thickness_cm": 9.3,
+  "honeycomb_mm": null,
+  "open_water": false,
+  "comment": "",
+  "flags": ""
  }
 ]

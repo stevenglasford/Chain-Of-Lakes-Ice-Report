@@ -1,31 +1,16 @@
 # Minneapolis Frozen Lakes Report: data summary
 
-Ice thickness measured by hand through drilled holes on the lakes, ponds, channels and lagoons of Minneapolis, Minnesota, USA, about weekly while the ice lasts. 1252 observations (1220 with a measured thickness) from 2024-12-26 to 2026-03-11, over 2 winters.
+Ice thickness measured by hand through drilled holes on the lakes, ponds, channels and lagoons of Minneapolis, Minnesota, USA, about weekly while the ice lasts. 1253 observations (1221 with a measured thickness) from 2024-12-26 to 2026-12-21, over 3 winters.
 
 Public domain (CC0 1.0). These are spot measurements at single drilled holes. Ice thickness varies a great deal over short distances and changes from day to day; a measurement here does not mean the ice is safe anywhere, including at the same spot later. Nothing in this dataset is safety advice.
 
-## Most recent measurements (2025-26 season, as of 2026-03-11)
+## Most recent measurements (2026-27 season, as of 2026-12-21)
 
 For each place, its most recent day with a measurement. Thickness in millimetres, inches in brackets. Change is the difference in the mean from the previous measured day, in millimetres.
 
 | Place | Measured on | Holes | Min | Max | Mean | Change | Notes |
 |---|---|---|---|---|---|---|---|
-| Bde Maka Ska | 2026-03-11 | 4 | 0 (0.0) | 0 (0.0) | 0 (0.0) | -398 | HONEYCOMB ONLY (no solid ice). 12 honey, 12 centimetres cell disagrees (31.77405553); took the written 0 in; 9 3/4 honey, 9 3/4 |
-| Burnham Bridge | 2026-03-04 | 1 | 0 (0.0) | 0 (0.0) | 0 (0.0) | -89 | Open water; Closed for season |
-| Cedar Lake | 2026-03-11 | 1 | 0 (0.0) | 0 (0.0) | 0 (0.0) | -328 | HONEYCOMB ONLY (no solid ice). 14 1/2 honey, 14 1/2 ice is no longer stable and likely will begin massive spring thaw within the next couple of days centimetres cell disagrees (38.42814519); took the written 0 in |
-| Cedar Lake Channel | 2026-03-04 | 1 | 25 (1.0) | 25 (1.0) | 25 (1.0) | -96 | Very thin, very weak; Closed for season |
-| Dean Parkway Bridge | 2026-03-04 | 1 | 483 (19.0) | 483 (19.0) | 483 (19.0) | -12 | No honey; Unchecked due to inaccessibility |
-| East Lake of the Isles Parkway Bridge | 2026-03-11 | 1 | 354 (13.9) | 354 (13.9) | 354 (13.9) | -116 | Closed for season |
-| Kenilworth Channel | 2025-12-17 | 2 | 203 (8.0) | 206 (8.1) | 204 (8.0) |  |  |
-| Kenilworth Lagoon | 2026-03-11 | 1 | 266 (10.5) | 266 (10.5) | 266 (10.5) | -90 | Unsafe, unable to access the ice |
-| LRT Bridge | 2026-03-11 | 1 | 376 (14.8) | 376 (14.8) | 376 (14.8) | -75 | Closed for season |
-| Lake Harriet | 2026-03-11 | 6 | 0 (0.0) | 0 (0.0) | 0 (0.0) | -372 | HONEYCOMB ONLY (no solid ice). 15 1/4 honey, 15 1/4 centimetres cell disagrees (28.58614979); took the written 0 in; 15 honey, 15 |
-| Lake Hiawatha | 2026-02-25 | 4 | 511 (20.1) | 540 (21.3) | 529 (20.8) | +139 | No measurement taken on 3-4-2026 due to technical issues; Unsafe, not able to access ice |
-| Lake Nokomis | 2026-03-11 | 3 | 0 (0.0) | 0 (0.0) | 0 (0.0) | -391 | HONEYCOMB ONLY (no solid ice). 13 honey, 13; 10 3/8 honey, 10 3/8 |
-| Lake Street Bridge | 2026-03-04 | 1 | 0 (0.0) | 0 (0.0) | 0 (0.0) | -121 | Open water; Closed for season |
-| Lake of the Isles | 2026-03-11 | 1 | 0 (0.0) | 0 (0.0) | 0 (0.0) | -385 | HONEYCOMB ONLY (no solid ice). 15 1/4 honey, 15 1/4 |
-| Loring Pond | 2026-03-04 | 3 | 225 (8.9) | 270 (10.6) | 243 (9.6) | -194 | 1/2 honey, 15 1/8; No measurements taken, significant and obvious amounts of spring thaw is occuring, no longer safe, ice is not consistent anymore, some patches of thin and thick |
-| Midtown Greenway Bridge | 2026-03-04 | 1 | 229 (9.0) | 229 (9.0) | 229 (9.0) | -50 | 3 honey, 12; Ice thickness unknown due to inaccessibility |
+| Powderhorn Lake | 2026-12-21 | 1 | 93 (3.7) | 93 (3.7) | 93 (3.7) |  |  |
 
 ## Seasons
 
@@ -33,6 +18,7 @@ For each place, its most recent day with a measurement. Thickness in millimetres
 |---|---|---|---|---|---|---|---|
 | 2024-25 | 547 | 528 | 22 | 12 | 2024-12-26 | 2025-03-04 | 641 (25.2) |
 | 2025-26 | 705 | 692 | 16 | 21 | 2025-11-28 | 2026-03-11 | 597 (23.5) |
+| 2026-27 | 1 | 1 | 1 | 1 | 2026-12-21 | 2026-12-21 | 93 (3.7) |
 
 ## Places
 
@@ -45,6 +31,7 @@ For each place, its most recent day with a measurement. Thickness in millimetres
 | Lake Nokomis | NK | 99 | 2024-12-26 | 2026-03-11 | 44.9103 | -93.24074 |
 | Loring Pond | PD | 96 | 2024-12-31 | 2026-03-11 | 44.96905 | -93.28442 |
 | Lake Hiawatha | HW | 74 | 2024-12-26 | 2026-03-11 | 44.92107 | -93.23641 |
+| Powderhorn Lake | PO | 1 | 2026-12-21 | 2026-12-21 | 44.94112 | -93.25538 |
 | Cedar Lake Channel | CH | 30 | 2025-01-14 | 2026-03-11 | 44.95646 | -93.31837 |
 | Lake Street Bridge | SB | 29 | 2025-01-07 | 2026-03-11 | 44.9493 | -93.30735 |
 | Kenilworth Lagoon | KG | 27 | 2025-01-14 | 2026-03-11 | 44.95496 | -93.31424 |

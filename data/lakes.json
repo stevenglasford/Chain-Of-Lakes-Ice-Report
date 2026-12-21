@@ -72,12 +72,12 @@
  {
   "lake": "Powderhorn Lake",
   "lake_code": "PO",
-  "observations": 0,
-  "measurements": 0,
-  "first_date": "",
-  "last_date": "",
-  "centroid_latitude": null,
-  "centroid_longitude": null
+  "observations": 1,
+  "measurements": 1,
+  "first_date": "2026-12-21",
+  "last_date": "2026-12-21",
+  "centroid_latitude": 44.94112,
+  "centroid_longitude": -93.25538
  },
  {
   "lake": "Cedar Lake Channel",
