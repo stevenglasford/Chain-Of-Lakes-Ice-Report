@@ -21301,6 +21301,23 @@
   "flags": ""
  },
  {
+  "id": "mfl-389bfed2f2ca",
+  "season": "2026-27",
+  "date": "2026-12-21",
+  "time": "",
+  "lake": "Kenilworth Lagoon",
+  "lake_code": "KG",
+  "latitude": 44.95464,
+  "longitude": -93.31373,
+  "thickness_mm": 114,
+  "thickness_in": 4.49,
+  "thickness_cm": 11.4,
+  "honeycomb_mm": null,
+  "open_water": false,
+  "comment": "",
+  "flags": ""
+ },
+ {
   "id": "mfl-870f71ce482b",
   "season": "2026-27",
   "date": "2026-12-21",
@@ -21316,23 +21333,6 @@
   "open_water": false,
   "comment": "",
   "flags": ""
- },
- {
-  "id": "mfl-002382b57ba4",
-  "season": "2026-27",
-  "date": "2026-12-21",
-  "time": "",
-  "lake": "Kennilworth lagoon",
-  "lake_code": "",
-  "latitude": 44.95464,
-  "longitude": -93.31373,
-  "thickness_mm": 114,
-  "thickness_in": 4.49,
-  "thickness_cm": 11.4,
-  "honeycomb_mm": null,
-  "open_water": false,
-  "comment": "",
-  "flags": "unlisted_place"
  },
  {
   "id": "mfl-06ce2be13a02",

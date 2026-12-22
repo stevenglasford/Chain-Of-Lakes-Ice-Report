@@ -102,12 +102,12 @@
  {
   "lake": "Kenilworth Lagoon",
   "lake_code": "KG",
-  "observations": 28,
-  "measurements": 27,
+  "observations": 29,
+  "measurements": 28,
   "first_date": "2025-01-14",
   "last_date": "2026-12-21",
-  "centroid_latitude": 44.95496,
-  "centroid_longitude": -93.31422
+  "centroid_latitude": 44.95495,
+  "centroid_longitude": -93.3142
  },
  {
   "lake": "Kenilworth Channel",
@@ -208,16 +208,6 @@
   "last_date": "",
   "centroid_latitude": null,
   "centroid_longitude": null
- },
- {
-  "lake": "Kennilworth lagoon",
-  "lake_code": "",
-  "observations": 1,
-  "measurements": 1,
-  "first_date": "2026-12-21",
-  "last_date": "2026-12-21",
-  "centroid_latitude": 44.95464,
-  "centroid_longitude": -93.31373
  },
  {
   "lake": "Lake Street Channel",

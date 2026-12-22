@@ -11,8 +11,7 @@ For each place, its most recent day with a measurement. Thickness in millimetres
 | Place | Measured on | Holes | Min | Max | Mean | Change | Notes |
 |---|---|---|---|---|---|---|---|
 | Cedar Lake | 2026-12-21 | 1 | 48 (1.9) | 48 (1.9) | 48 (1.9) |  |  |
-| Kenilworth Lagoon | 2026-12-21 | 1 | 94 (3.7) | 94 (3.7) | 94 (3.7) |  |  |
-| Kennilworth lagoon | 2026-12-21 | 1 | 114 (4.5) | 114 (4.5) | 114 (4.5) |  |  |
+| Kenilworth Lagoon | 2026-12-21 | 2 | 94 (3.7) | 114 (4.5) | 104 (4.1) |  |  |
 | Lake Hiawatha | 2026-12-21 | 1 | 76 (3.0) | 76 (3.0) | 76 (3.0) |  |  |
 | Lake Nokomis | 2026-12-21 | 1 | 76 (3.0) | 76 (3.0) | 76 (3.0) |  |  |
 | Lake of the Isles | 2026-12-21 | 1 | 68 (2.7) | 68 (2.7) | 68 (2.7) |  |  |
@@ -25,7 +24,7 @@ For each place, its most recent day with a measurement. Thickness in millimetres
 |---|---|---|---|---|---|---|---|
 | 2024-25 | 547 | 528 | 22 | 12 | 2024-12-26 | 2025-03-04 | 641 (25.2) |
 | 2025-26 | 705 | 692 | 16 | 21 | 2025-11-28 | 2026-03-11 | 597 (23.5) |
-| 2026-27 | 9 | 9 | 8 | 1 | 2026-12-21 | 2026-12-21 | 114 (4.5) |
+| 2026-27 | 9 | 9 | 7 | 1 | 2026-12-21 | 2026-12-21 | 114 (4.5) |
 
 ## Places
 
@@ -41,7 +40,7 @@ For each place, its most recent day with a measurement. Thickness in millimetres
 | Powderhorn Lake | PO | 2 | 2026-12-21 | 2026-12-21 | 44.94118 | -93.25548 |
 | Cedar Lake Channel | CH | 30 | 2025-01-14 | 2026-03-11 | 44.95646 | -93.31837 |
 | Lake Street Bridge | SB | 29 | 2025-01-07 | 2026-03-11 | 44.9493 | -93.30735 |
-| Kenilworth Lagoon | KG | 28 | 2025-01-14 | 2026-12-21 | 44.95496 | -93.31422 |
+| Kenilworth Lagoon | KG | 29 | 2025-01-14 | 2026-12-21 | 44.95495 | -93.3142 |
 | Kenilworth Channel | KC | 7 | 2024-12-31 | 2025-12-17 | 44.9548 | -93.31306 |
 | Midtown Greenway Bridge | MG | 18 | 2025-01-14 | 2026-03-11 | 44.95053 | -93.30616 |
 | Dean Parkway Bridge | DP | 17 | 2025-01-14 | 2026-03-11 | 44.95468 | -93.31207 |
@@ -51,7 +50,6 @@ For each place, its most recent day with a measurement. Thickness in millimetres
 | Burnham Bridge | BN | 13 | 2025-01-14 | 2026-03-11 | 44.95619 | -93.31776 |
 | LRT Bridge | RT | 10 | 2025-01-14 | 2026-03-11 | 44.95553 | -93.3167 |
 | Spring Lake | SG | 7 | 2024-12-26 | 2024-12-26 | 44.97028 | -93.29689 |
-| Kennilworth lagoon |  | 1 | 2026-12-21 | 2026-12-21 | 44.95464 | -93.31373 |
 | Lake Street Channel |  | 1 | 2025-01-28 | 2025-01-28 | 44.95089 | -93.30617 |
 | Lake Street Lagoon |  | 1 | 2025-01-14 | 2025-01-14 | 44.95 | -93.30667 |
 | Lake of the Isles Lagoon and Channel |  | 4 | 2024-12-31 | 2024-12-31 | 44.95092 | -93.30612 |
