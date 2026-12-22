@@ -4,6 +4,9 @@
 
 const I18N = {
   en: {
+    t_not_this_season: "Not measured yet this season",
+    t_last_reading: "last reading",
+    t_holes: "holes",
     t_title: "Frozen Lakes Report",
     t_subtitle: "Live from Google Sheets",
     t_units: "Units",
@@ -89,6 +92,9 @@ const I18N = {
   },
 
   fr: {
+    t_not_this_season: "Pas encore mesuré cette saison",
+    t_last_reading: "dernière mesure",
+    t_holes: "trous",
     t_title: "Rapport sur les lacs gelés",
     t_subtitle: "En direct depuis Google Sheets",
     t_units: "Unités",
@@ -171,6 +177,9 @@ const I18N = {
   },
 
   es: {
+    t_not_this_season: "Aún sin medir esta temporada",
+    t_last_reading: "última medición",
+    t_holes: "agujeros",
     t_title: "Informe de lagos congelados",
     t_subtitle: "En vivo desde Google Sheets",
     t_units: "Unidades",
@@ -581,6 +590,9 @@ const I18N = {
   },
 
   fi: {
+    t_not_this_season: "Ei vielä mitattu tällä kaudella",
+    t_last_reading: "viimeisin mittaus",
+    t_holes: "reikää",
     t_title: "Jäätyneiden järvien raportti",
     t_subtitle: "Suoraan Google Sheetsistä",
     t_units: "Yksiköt",
@@ -663,6 +675,9 @@ const I18N = {
   },
 
   nl: {
+    t_not_this_season: "Dit seizoen nog niet gemeten",
+    t_last_reading: "laatste meting",
+    t_holes: "gaten",
     t_title: "Bevroren Meren Rapport",
     t_subtitle: "Live vanuit Google Spreadsheets",
     t_units: "Eenheden",
@@ -745,6 +760,9 @@ const I18N = {
   },
 
   "pt-BR": {
+    t_not_this_season: "Ainda não medido nesta temporada",
+    t_last_reading: "última medição",
+    t_holes: "furos",
     t_title: "Relatório de Lagos Congelados",
     t_subtitle: "Ao vivo do Google Sheets",
     t_units: "Unidades",

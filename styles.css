@@ -565,3 +565,8 @@ td.cellClamped .cellExpandBtn {
 .latestMoreBtn:hover {
   opacity: 1;
 }
+/* Latest per lake: a place not measured yet this season */
+.latestItem.latestOld .row1 > div:last-child{
+  font-weight:500;
+  color:var(--muted);
+}

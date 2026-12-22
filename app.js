@@ -321,6 +321,42 @@ function buildDateRegexFromSearch(s) {
   return new RegExp(`^(?:${matches.join("|")})$`, "i");
 }
 
+// Lake names as the dataset spells them (same list as tools/build_data.py), so a name
+// typed in the cold ("Kenilworth lagoon", "Kennilworth lagoon", "Powderhorn ") still
+// counts as the same place.
+const LAKE_NAMES = [
+  "Lake of the Isles", "Bde Maka Ska", "Lake Harriet", "Cedar Lake", "Lake Nokomis", "Loring Pond",
+  "Lake Hiawatha", "Powderhorn Lake", "Cedar Lake Channel", "Lake Street Bridge", "Kenilworth Lagoon",
+  "Kenilworth Channel", "Midtown Greenway Bridge", "Dean Parkway Bridge", "Brownie Lake", "Brownie Tunnel",
+  "East Lake of the Isles Parkway Bridge", "Burnham Bridge", "LRT Bridge", "Spring Lake",
+  "Lake of the Isles Lagoon",
+];
+const LAKE_ALIASES = {
+  "harriet": "Lake Harriet", "isles": "Lake of the Isles", "nokomis": "Lake Nokomis",
+  "hiawatha": "Lake Hiawatha", "cedar": "Cedar Lake", "loring": "Loring Pond",
+  "powderhorn": "Powderhorn Lake", "brownie": "Brownie Lake",
+  "bde maka sa": "Bde Maka Ska", "bde maka ska lake": "Bde Maka Ska",
+  "lake bde maka ska": "Bde Maka Ska", "calhoun": "Bde Maka Ska", "lake calhoun": "Bde Maka Ska",
+  "east isles parkway bridge": "East Lake of the Isles Parkway Bridge",
+  "isles lagoon": "Lake of the Isles Lagoon",
+  "kennilworth lagoon": "Kenilworth Lagoon", "kennilworth channel": "Kenilworth Channel",
+};
+const LAKE_BY_LOWER = new Map(LAKE_NAMES.map(n => [n.toLowerCase(), n]));
+
+function canonicalLake(raw) {
+  const name = String(raw || "").replace(/\s+/g, " ").trim();
+  if (!name) return "";
+  const low = name.toLowerCase();
+  return LAKE_ALIASES[low] || LAKE_BY_LOWER.get(low) || name;
+}
+
+// Winter a reading belongs to, by the year it starts in (July to June), like the data export.
+function seasonStartYear(ms) {
+  if (!ms) return null;
+  const d = new Date(ms);
+  return d.getUTCMonth() >= 6 ? d.getUTCFullYear() : d.getUTCFullYear() - 1;
+}
+
 function isoToDashDate(raw) {
   // "2026-12-05T14:22:11" or "2026-12-05" -> "12-5-2026" (the form the page uses everywhere)
   const m = String(raw || "").trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ].*)?$/);
@@ -342,7 +378,7 @@ function normRow(obj) {
   if (dashed) dateRaw = dashed;
   else if (dateRaw) dateRaw = String(dateRaw).trim().replace(/\//g, "-").split(/\s+/)[0];
 
-  const lake = (obj["Lake"] ?? obj["lake"] ?? "").toString().trim();
+  const lake = canonicalLake(obj["Lake"] ?? obj["lake"] ?? "");
   const coordsRaw = obj["Coordinates"] ?? obj["coords"] ?? obj["Coordinate"] ?? "";
   const info = (obj["Info"] ?? obj["info"] ?? obj["Comment"] ?? obj["comment"] ?? "").toString().trim();
 
@@ -737,11 +773,14 @@ function computeLatestSummary(rows) {
   const mostRecent = Math.max(...dated.map(r => r.date_sort));
   const latestDate = new Date(mostRecent);
   const cutoff = mostRecent - TWO_WEEKS_MS;
+  const season = seasonStartYear(mostRecent);
 
   // Group all rows by lake/location
   const byLake = new Map();
   for (const r of dated) {
     if (!r.lake) continue;
+    // Only this winter: last season's final readings say nothing about the ice now.
+    if (seasonStartYear(r.date_sort) !== season) continue;
     const arr = byLake.get(r.lake) || [];
     arr.push(r);
     byLake.set(r.lake, arr);
@@ -763,11 +802,13 @@ function computeLatestSummary(rows) {
 
     // Latest date for this lake (within last 14 days)
     const latestDateRaw = rLatestAny.date_raw;
-    const rowsLatestDate = lakeRows.filter(r => r.date_raw === latestDateRaw);
+    const latestSort = rLatestAny.date_sort;
+    const rowsLatestDate = lakeRows.filter(r => r.date_sort === latestSort);
 
-    // Previous measurement date for delta (immediate prior date with >=1 valid thickness)
-    const prevDateRaw = lakeRows.find(r => r.date_raw !== latestDateRaw)?.date_raw || "";
-    const rowsPrevDate = prevDateRaw ? lakeRows.filter(r => r.date_raw === prevDateRaw) : [];
+    // Previous measurement day for the change (the prior day with >=1 valid thickness, same season)
+    const prevSort = lakeRows.find(r => r.date_sort < latestSort &&
+      lakeRows.some(x => x.date_sort === r.date_sort && !isHazardRow(x)))?.date_sort;
+    const rowsPrevDate = prevSort ? lakeRows.filter(r => r.date_sort === prevSort) : [];
 
     const validLatest = rowsLatestDate.filter(r => !isHazardRow(r));
     const validPrev = rowsPrevDate.filter(r => !isHazardRow(r));
@@ -954,60 +995,77 @@ function renderLatestPerLake(rows) {
     "Lake Hiawatha",
   ];
 
-  // Build "latest per lake" by date_sort
+  // Latest per lake = its most recent day with a reading THIS season, all holes that day.
+  // A lake not measured yet this season says so, with the date of its last reading,
+  // instead of showing last spring's ice as if it were today's.
+  const allRows = (rows || []).filter(r => r && r.lake && r.date_sort);
+  const newest = allRows.reduce((m, r) => Math.max(m, r.date_sort), 0);
+  const season = seasonStartYear(newest);
+
   const byLake = new Map();
-  for (const r of (rows || [])) {
-    if (!r || !r.lake) continue;
-    const prev = byLake.get(r.lake);
-    const rSort = (r.date_sort ?? -Infinity);
-    const pSort = (prev?.date_sort ?? -Infinity);
-    if (!prev || rSort > pSort) byLake.set(r.lake, r);
+  for (const r of allRows) {
+    const arr = byLake.get(r.lake) || [];
+    arr.push(r);
+    byLake.set(r.lake, arr);
   }
 
-  // Helper: render a single card-like item (matches your existing latestItem styling)
-  const renderItem = (r) => {
+  const fmtOne = (inches, cm) => formatThickness({ thickness_in: inches, thickness_cm: cm });
+  const entries = [];
+  for (const [lake, lakeRows] of byLake.entries()) {
+    const now = lakeRows.filter(r => seasonStartYear(r.date_sort) === season);
+    const lastAny = lakeRows.reduce((m, r) => (r.date_sort > m.date_sort ? r : m), lakeRows[0]);
+    if (!now.length) {
+      entries.push({ lake, current: false, date_sort: lastAny.date_sort, date_raw: lastAny.date_raw,
+        thickness: t(state.lang, "t_not_this_season"),
+        info: `${t(state.lang, "t_last_reading")} ${lastAny.date_raw || "—"}` });
+      continue;
+    }
+    const measured = now.filter(r => r.thickness_in != null && isFinite(r.thickness_in));
+    const daySort = (measured.length ? measured : now).reduce((m, r) => Math.max(m, r.date_sort), 0);
+    const day = now.filter(r => r.date_sort === daySort);
+    const vals = day.filter(r => r.thickness_in != null && isFinite(r.thickness_in));
+    let thickness;
+    if (!vals.length) thickness = t(state.lang, "no_thickness");
+    else if (vals.length === 1) thickness = fmtOne(vals[0].thickness_in, vals[0].thickness_cm);
+    else {
+      const lo = vals.reduce((m, r) => (r.thickness_in < m.thickness_in ? r : m), vals[0]);
+      const hi = vals.reduce((m, r) => (r.thickness_in > m.thickness_in ? r : m), vals[0]);
+      thickness = (lo.thickness_in === hi.thickness_in)
+        ? `${fmtOne(lo.thickness_in, lo.thickness_cm)} (${vals.length} ${t(state.lang, "t_holes")})`
+        : `${fmtOne(lo.thickness_in, lo.thickness_cm).replace(/ (in|cm)$/, "")}–${fmtOne(hi.thickness_in, hi.thickness_cm)} (${vals.length} ${t(state.lang, "t_holes")})`;
+    }
+    entries.push({ lake, current: true, date_sort: daySort, date_raw: day[0].date_raw,
+      thickness, info: summarizeNotesForDate(day) });
+  }
+
+  const renderItem = (e) => {
     const div = document.createElement("div");
-    div.className = "latestItem";
+    div.className = "latestItem" + (e.current ? "" : " latestOld");
     div.innerHTML = `
       <div class="row1">
-        <div>${escapeHtml(r.lake || "—")}</div>
-        <div>${escapeHtml(formatThickness(r))}</div>
+        <div>${escapeHtml(e.lake || "—")}</div>
+        <div>${escapeHtml(e.thickness)}</div>
       </div>
       <div class="row2">
-        <div><b>${escapeHtml(r.date_raw || "—")}</b></div>
-        <div>${escapeHtml(r.info || "")}</div>
+        <div><b>${escapeHtml(e.current ? (e.date_raw || "—") : "")}</b></div>
+        <div>${escapeHtml(e.info || "")}</div>
       </div>
     `;
     return div;
   };
 
-  // Split preferred vs others
-  const preferred = [];
-  const others = [];
+  // Shown: the main lakes in their usual order, then anything else measured this season
+  // (newest first). Behind the ➕: other places not measured yet this season.
+  const preferred = entries.filter(e => PREFERRED_ORDER.includes(e.lake))
+    .sort((a, b) => PREFERRED_ORDER.indexOf(a.lake) - PREFERRED_ORDER.indexOf(b.lake));
+  const byNewest = (a, b) => (b.date_sort - a.date_sort) || String(a.lake).localeCompare(String(b.lake));
+  const otherNow = entries.filter(e => !PREFERRED_ORDER.includes(e.lake) && e.current).sort(byNewest);
+  const others = entries.filter(e => !PREFERRED_ORDER.includes(e.lake) && !e.current).sort(byNewest);
 
-  for (const [lake, r] of byLake.entries()) {
-    if (PREFERRED_ORDER.includes(lake)) preferred.push(r);
-    else others.push(r);
-  }
-
-  // Sort preferred by the exact order requested
-  preferred.sort(
-    (a, b) => PREFERRED_ORDER.indexOf(a.lake) - PREFERRED_ORDER.indexOf(b.lake)
-  );
-
-  // Sort others (newest first, then lake name)
-  others.sort(
-    (a, b) =>
-      (b.date_sort - a.date_sort) ||
-      String(a.lake || "").localeCompare(String(b.lake || ""))
-  );
-
-  // Render preferred first
-  for (const r of preferred) container.appendChild(renderItem(r));
-
-  // Render others hidden (if any)
-  for (const r of others) {
-    const el = renderItem(r);
+  for (const e of preferred) container.appendChild(renderItem(e));
+  for (const e of otherNow) container.appendChild(renderItem(e));
+  for (const e of others) {
+    const el = renderItem(e);
     el.classList.add("latestExtra", "isHidden");
     container.appendChild(el);
   }

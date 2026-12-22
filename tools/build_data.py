@@ -71,6 +71,7 @@ ALIASES = {
     "lake bde maka ska": "Bde Maka Ska", "calhoun": "Bde Maka Ska", "lake calhoun": "Bde Maka Ska",
     "east isles parkway bridge": "East Lake of the Isles Parkway Bridge",
     "isles lagoon": "Lake of the Isles Lagoon",
+    "kennilworth lagoon": "Kenilworth Lagoon", "kennilworth channel": "Kenilworth Channel",
 }
 
 # Roughly the city, with room to spare. A coordinate outside it is kept and

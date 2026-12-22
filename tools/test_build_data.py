@@ -51,6 +51,8 @@ class Places(unittest.TestCase):
         self.assertEqual(B.canonical_lake("  lake  harriet "), ("Lake Harriet", "HA"))
         self.assertEqual(B.canonical_lake("Bde Maka Sa"), ("Bde Maka Ska", "BK"))
         self.assertEqual(B.canonical_lake("unknown lake ZZ"), ("unknown lake ZZ", ""))
+        self.assertEqual(B.canonical_lake("Kennilworth lagoon"), ("Kenilworth Lagoon", "KG"))
+        self.assertEqual(B.canonical_lake("Kenilworth lagoon"), ("Kenilworth Lagoon", "KG"))
 
     def test_every_code_is_unique_and_named(self):
         self.assertEqual(len(set(B.LAKES.values())), len(B.LAKES))
