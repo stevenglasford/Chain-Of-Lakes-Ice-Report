@@ -45,6 +45,9 @@ git -c user.name="Minneapolis Frozen Lakes Report (data export)" \
 git push -q origin main
 echo "$(date -Is) published: $N observations through $LAST"
 
+# Mirror to the Hugging Face dataset (needs HF_TOKEN in ~/appdata/freeze-publisher/hf.env; skips without it).
+python3 tools/push_hf.py || true
+
 # Tell search engines that use IndexNow (Bing, Yandex, Seznam, Naver...; Bing also feeds
 # ChatGPT search and Copilot) which pages changed. Google reads sitemap.xml instead.
 # The key is public by design: it only proves this site asked, and lives at /<key>.txt.

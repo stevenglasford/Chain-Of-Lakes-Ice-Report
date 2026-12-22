@@ -26,6 +26,7 @@ Things to know before answering a question from this data:
 - [All observations, JSON Lines](https://freeze.glasford.io/data/ice-thickness.ndjson): one JSON object per line
 - [All observations, GeoJSON](https://freeze.glasford.io/data/ice-thickness.geojson): the rows that have a GPS position, as points
 - [One CSV per winter](https://freeze.glasford.io/data/seasons.csv): season list; files are at /data/seasons/2024-25.csv, /data/seasons/2025-26.csv and so on
+- [Hugging Face dataset](https://huggingface.co/datasets/stevenglasford/minneapolis-lake-ice-thickness): the same files, mirrored automatically, loadable with `datasets.load_dataset("stevenglasford/minneapolis-lake-ice-thickness")`
 
 ## Reference
 
