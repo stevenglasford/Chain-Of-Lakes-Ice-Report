@@ -1,0 +1,13 @@
+{
+  "upload_type": "dataset",
+  "title": "Minneapolis Frozen Lakes Report: lake ice thickness measurements",
+  "description": "<p>Ice thickness measured by hand through drilled holes on the lakes, ponds, channels and lagoons of Minneapolis, Minnesota, USA, about weekly while the ice lasts, every winter since December 2024. One row is one hole on one day; thickness is solid ice in millimetres, with honeycombed (candled) ice recorded separately.</p><p>The data files are in <code>data/</code> (CSV, JSON, JSON Lines, GeoJSON, one CSV per winter, column definitions in <code>data/README.md</code>). Live version: https://freeze.glasford.io/data/. Also on Hugging Face (stevenglasford/minneapolis-lake-ice-thickness) and Kaggle (stevenglasford/minneapolis-lake-ice-thickness).</p><p>Public domain (CC0 1.0): reading, redistributing and training AI or machine-learning models on it are all explicitly permitted. These are spot measurements at single holes and are not safety advice.</p>",
+  "license": "cc-zero",
+  "access_right": "open",
+  "keywords": ["lake ice", "ice thickness", "ice safety", "Minneapolis", "Minnesota", "winter", "climate", "citizen science", "geospatial", "time series", "open data"],
+  "related_identifiers": [
+    {"identifier": "https://freeze.glasford.io/data/", "relation": "isIdenticalTo", "scheme": "url"},
+    {"identifier": "https://huggingface.co/datasets/stevenglasford/minneapolis-lake-ice-thickness", "relation": "isIdenticalTo", "scheme": "url"},
+    {"identifier": "https://www.kaggle.com/datasets/stevenglasford/minneapolis-lake-ice-thickness", "relation": "isIdenticalTo", "scheme": "url"}
+  ]
+}

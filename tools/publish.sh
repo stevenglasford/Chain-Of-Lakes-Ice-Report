@@ -47,6 +47,8 @@ echo "$(date -Is) published: $N observations through $LAST"
 
 # Mirror to the Hugging Face dataset (needs HF_TOKEN in ~/appdata/freeze-publisher/hf.env; skips without it).
 python3 tools/push_hf.py || true
+# Mirror to Kaggle too (needs kaggle.env + kaggle-venv; skips without them).
+python3 tools/push_kaggle.py || true
 
 # Tell search engines that use IndexNow (Bing, Yandex, Seznam, Naver...; Bing also feeds
 # ChatGPT search and Copilot) which pages changed. Google reads sitemap.xml instead.
