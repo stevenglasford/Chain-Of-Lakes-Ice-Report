@@ -12,21 +12,21 @@
  "source": "https://docs.google.com/spreadsheets/d/1012ms_FIXpCG7HNW-EJgl8cTf3a_haNKsNlgpZhoxqo/edit",
  "rows_needing_attention": [],
  "sha256": {
-  "ice-thickness.csv": "e77922eef1da0907589eda2771e94362b0ffb9ff01a8df3ebb6293db735cf632",
-  "ice-thickness.json": "2eee03661ccdc8c4acb596a97562493424245377545f5e7c15beeb03b0149186",
-  "ice-thickness.ndjson": "e6a7a19a0c5a0747617899d45b630f6a8b22ec41236f4c267bac22ab3056e254",
-  "ice-thickness.geojson": "796f3375868712a88cfc941c23b15998714e38f1164820d51c636ee607476e9b",
+  "ice-thickness.csv": "7ac54f0751a90076edf3db0dac65d5c8e91eddb9fdaeebeb7731096795adf6d0",
+  "ice-thickness.json": "0a1933212f98862844a11c3b877957a233de22b6de190dfb0e49dac6f18f7c75",
+  "ice-thickness.ndjson": "3c968e42a3bc4100311d25f83e54d5cb997622500cffe175301cd8f0ea7773b8",
+  "ice-thickness.geojson": "e4e4b67c57a88dcf447430fc70053c62bb93bf53210d40854465a3bc2f667644",
   "seasons/2024-25.csv": "b76a5c00d2c972441f54ed79aa366444f3748306d4734128b4b3aa625ccd282c",
   "seasons/2025-26.csv": "3215bf095033dc48b2283ce1f4fc80160de31b99f62176b9f0acc896ee351730",
-  "seasons/2026-27.csv": "e9ce71d213443cd04fd89668a31946995ca9bc6bc6b2740ce6177761ae96bb5d",
-  "lakes.csv": "4f828d0100f86990e04fd4fbb05a9e6a0ef39bc4b1c3ddc697ed6490281cdcd7",
-  "lakes.json": "65872f4a157b512b24f8f95c5ee1c378746c34584c03ff41ceaef488009375a3",
-  "seasons.csv": "44220058a5fa2c2f68b962f4e913122e5f83309ad743522b8edbef2744bc2456",
-  "seasons.json": "f7afdd7576248442a57456fd0ef783c27d6967048670aa4b56b4e9bee8127fcc",
-  "latest.json": "d44b06263657ef1cc96e1f2b9f6807b7aa1e5f8efcaffa193f4927fd1e6ec79c",
-  "summary.md": "2ac972babe5cbad87e288ea60ea37c834b43328ca3a8385f8b6ee8d57563bf6a",
+  "seasons/2026-27.csv": "e2ca62e05d217e27e9793847ba70364b7eb11941c467a40093d91eabc2be2e2c",
+  "lakes.csv": "6cfaf8a4cbd8a5f032f2da41c838e9a8efbae68cbc125da5ac04fff240786ae3",
+  "lakes.json": "bd8909c8b15c44bf79f95fa62af201c0bcf2b4fc6812234f738b72daf1cdd8d9",
+  "seasons.csv": "73e572fe8e8d5e29be80ef1a97c6c0c0e62f3cc544acd7de7617a18bd30dafcc",
+  "seasons.json": "8b916aba1164ba0784854404bc332a396d2caa5fe96ef789c2465d6edef61787",
+  "latest.json": "b881660ad9280e8a8df782b674fcf10524737acf2968f76f881dfbdbe99f7621",
+  "summary.md": "e44abe64cafef59125924dc999ea5046287c0c0186623fd88d8a206530e893e3",
   "README.md": "aa7f62758fc600064228c5cd20f8bb71daf03e618a1bd296d4c73f320ec61257",
   "datapackage.json": "3fab2bdb8508035854d036b2a9f4dd9a21e4d50436479a8b52a68ffc86efdae5",
-  "index.html": "4a55574b9c1eb2049be40dc58a6c014017c002051c714216d2fc44479d7e5877"
+  "index.html": "1496875511dc8c9578e6ab7106dd00dca0d03e4a8040a2658ff29ca5b01617c8"
  }
 }

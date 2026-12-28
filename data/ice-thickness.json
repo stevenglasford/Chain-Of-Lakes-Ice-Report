@@ -21471,12 +21471,12 @@
   "flags": ""
  },
  {
-  "id": "mfl-6ee6308c0750",
+  "id": "mfl-3c63ec4d3972",
   "season": "2026-27",
   "date": "2026-12-28",
   "time": "",
-  "lake": "Kenilworth",
-  "lake_code": "",
+  "lake": "Kenilworth Lagoon",
+  "lake_code": "KG",
   "latitude": 44.95484,
   "longitude": -93.31384,
   "thickness_mm": 104,
@@ -21485,7 +21485,7 @@
   "honeycomb_mm": null,
   "open_water": false,
   "comment": "",
-  "flags": "unlisted_place"
+  "flags": ""
  },
  {
   "id": "mfl-642a9f9d4c25",

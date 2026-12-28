@@ -32,8 +32,8 @@
    "notes": []
   },
   {
-   "lake": "Kenilworth",
-   "lake_code": "",
+   "lake": "Kenilworth Lagoon",
+   "lake_code": "KG",
    "measured_on": "2026-12-28",
    "days_before_as_of": 0,
    "samples": 1,
@@ -43,22 +43,8 @@
    "min_in": 4.1,
    "max_in": 4.1,
    "mean_in": 4.1,
-   "open_water_reported": false,
-   "honeycomb_only_reported": false,
-   "notes": []
-  },
-  {
-   "lake": "Kenilworth Lagoon",
-   "lake_code": "KG",
-   "measured_on": "2026-12-21",
-   "days_before_as_of": 7,
-   "samples": 2,
-   "min_mm": 94,
-   "max_mm": 114,
-   "mean_mm": 104,
-   "min_in": 3.7,
-   "max_in": 4.5,
-   "mean_in": 4.1,
+   "previous_measured_on": "2026-12-21",
+   "change_in_mean_mm": 0,
    "open_water_reported": false,
    "honeycomb_only_reported": false,
    "notes": []
