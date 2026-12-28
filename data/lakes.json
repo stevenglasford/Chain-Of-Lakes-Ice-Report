@@ -2,82 +2,82 @@
  {
   "lake": "Lake of the Isles",
   "lake_code": "IS",
-  "observations": 210,
-  "measurements": 206,
+  "observations": 212,
+  "measurements": 208,
   "first_date": "2024-12-31",
-  "last_date": "2026-12-21",
-  "centroid_latitude": 44.95446,
-  "centroid_longitude": -93.30653
+  "last_date": "2026-12-28",
+  "centroid_latitude": 44.95445,
+  "centroid_longitude": -93.30657
  },
  {
   "lake": "Bde Maka Ska",
   "lake_code": "BK",
-  "observations": 191,
+  "observations": 192,
   "measurements": 189,
   "first_date": "2024-12-31",
-  "last_date": "2026-03-11",
+  "last_date": "2026-12-28",
   "centroid_latitude": 44.94241,
   "centroid_longitude": -93.31124
  },
  {
   "lake": "Lake Harriet",
   "lake_code": "HA",
-  "observations": 189,
-  "measurements": 183,
+  "observations": 190,
+  "measurements": 184,
   "first_date": "2024-12-31",
-  "last_date": "2026-03-11",
-  "centroid_latitude": 44.92278,
-  "centroid_longitude": -93.30413
+  "last_date": "2026-12-28",
+  "centroid_latitude": 44.92281,
+  "centroid_longitude": -93.30415
  },
  {
   "lake": "Cedar Lake",
   "lake_code": "CD",
-  "observations": 182,
-  "measurements": 181,
+  "observations": 183,
+  "measurements": 182,
   "first_date": "2024-12-26",
-  "last_date": "2026-12-21",
-  "centroid_latitude": 44.96052,
+  "last_date": "2026-12-28",
+  "centroid_latitude": 44.96055,
   "centroid_longitude": -93.32097
  },
  {
   "lake": "Lake Nokomis",
   "lake_code": "NK",
-  "observations": 100,
-  "measurements": 99,
+  "observations": 102,
+  "measurements": 101,
   "first_date": "2024-12-26",
-  "last_date": "2026-12-21",
-  "centroid_latitude": 44.91035,
-  "centroid_longitude": -93.24074
+  "last_date": "2026-12-28",
+  "centroid_latitude": 44.91045,
+  "centroid_longitude": -93.24073
  },
  {
   "lake": "Loring Pond",
   "lake_code": "PD",
-  "observations": 97,
-  "measurements": 95,
+  "observations": 99,
+  "measurements": 97,
   "first_date": "2024-12-31",
-  "last_date": "2026-12-21",
+  "last_date": "2026-12-28",
   "centroid_latitude": 44.96904,
-  "centroid_longitude": -93.28441
+  "centroid_longitude": -93.2844
  },
  {
   "lake": "Lake Hiawatha",
   "lake_code": "HW",
-  "observations": 75,
-  "measurements": 70,
+  "observations": 78,
+  "measurements": 73,
   "first_date": "2024-12-26",
-  "last_date": "2026-12-21",
-  "centroid_latitude": 44.92107,
-  "centroid_longitude": -93.23636
+  "last_date": "2026-12-28",
+  "centroid_latitude": 44.92108,
+  "centroid_longitude": -93.23626
  },
  {
   "lake": "Powderhorn Lake",
   "lake_code": "PO",
-  "observations": 3,
-  "measurements": 3,
+  "observations": 5,
+  "measurements": 5,
   "first_date": "2026-12-21",
   "last_date": "2026-12-28",
-  "centroid_latitude": 44.94115,
-  "centroid_longitude": -93.25546
+  "centroid_latitude": 44.94135,
+  "centroid_longitude": -93.25598
  },
  {
   "lake": "Cedar Lake Channel",
@@ -208,6 +208,16 @@
   "last_date": "",
   "centroid_latitude": null,
   "centroid_longitude": null
+ },
+ {
+  "lake": "Kenilworth",
+  "lake_code": "",
+  "observations": 1,
+  "measurements": 1,
+  "first_date": "2026-12-28",
+  "last_date": "2026-12-28",
+  "centroid_latitude": 44.95484,
+  "centroid_longitude": -93.31384
  },
  {
   "lake": "Lake Street Channel",

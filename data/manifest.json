@@ -1,7 +1,7 @@
 {
  "title": "Minneapolis Frozen Lakes Report: ice thickness measurements",
- "observations": 1262,
- "measurements": 1230,
+ "observations": 1277,
+ "measurements": 1244,
  "first_date": "2024-12-26",
  "last_date": "2026-12-28",
  "seasons": [
@@ -12,21 +12,21 @@
  "source": "https://docs.google.com/spreadsheets/d/1012ms_FIXpCG7HNW-EJgl8cTf3a_haNKsNlgpZhoxqo/edit",
  "rows_needing_attention": [],
  "sha256": {
-  "ice-thickness.csv": "c4bd32642bd79907d3eafd15f4a220cc21ed82b8be742c04bdd76f1ccc38b86c",
-  "ice-thickness.json": "3c0e0b06886a5355b641c55facb939a75b6313378665ef97901f20bc6c0d955a",
-  "ice-thickness.ndjson": "eb4b1a914b1801c64f73bc52217afc2bf387005ec8a69599eaca3d3228411611",
-  "ice-thickness.geojson": "a7a3641fcb3e3fdafa3df93cbf52c4758f22a1fccf88f8241b1744bd8bc9c0b7",
+  "ice-thickness.csv": "e77922eef1da0907589eda2771e94362b0ffb9ff01a8df3ebb6293db735cf632",
+  "ice-thickness.json": "2eee03661ccdc8c4acb596a97562493424245377545f5e7c15beeb03b0149186",
+  "ice-thickness.ndjson": "e6a7a19a0c5a0747617899d45b630f6a8b22ec41236f4c267bac22ab3056e254",
+  "ice-thickness.geojson": "796f3375868712a88cfc941c23b15998714e38f1164820d51c636ee607476e9b",
   "seasons/2024-25.csv": "b76a5c00d2c972441f54ed79aa366444f3748306d4734128b4b3aa625ccd282c",
   "seasons/2025-26.csv": "3215bf095033dc48b2283ce1f4fc80160de31b99f62176b9f0acc896ee351730",
-  "seasons/2026-27.csv": "7ca600e349358e275ec89ce19dd4cd4e634bea806bef06c2818ab6553cd6fe25",
-  "lakes.csv": "84f30ef9c165d0709d9b032e8dac7866d141ecd76ecf2521b8390f9bd8393f7d",
-  "lakes.json": "8fb6b1fdf50ea0bdb471c6f1024f87ae26e6cd1e27652d7d30dcacef9d0c7c05",
-  "seasons.csv": "362698f7704c28a3293b10f77aa26ec7c3bbf8dde347e93f8eff31453ef3e97f",
-  "seasons.json": "a9932dfb005964e5d7ab3ca0793f4603fb27b5d6e69cd77996ae8e13cb4f3809",
-  "latest.json": "576e12d4e70e9f4722442daf1346cd858c6ead94c38c6ae09713fbb734ebfceb",
-  "summary.md": "e4376112437b17826ac91317415879ca57f98e0712eec775270fdc734b908584",
-  "README.md": "e4e3f6ea1c1788b2c7f6a5c91c419085edac2f7767915c192db345052ced8191",
+  "seasons/2026-27.csv": "e9ce71d213443cd04fd89668a31946995ca9bc6bc6b2740ce6177761ae96bb5d",
+  "lakes.csv": "4f828d0100f86990e04fd4fbb05a9e6a0ef39bc4b1c3ddc697ed6490281cdcd7",
+  "lakes.json": "65872f4a157b512b24f8f95c5ee1c378746c34584c03ff41ceaef488009375a3",
+  "seasons.csv": "44220058a5fa2c2f68b962f4e913122e5f83309ad743522b8edbef2744bc2456",
+  "seasons.json": "f7afdd7576248442a57456fd0ef783c27d6967048670aa4b56b4e9bee8127fcc",
+  "latest.json": "d44b06263657ef1cc96e1f2b9f6807b7aa1e5f8efcaffa193f4927fd1e6ec79c",
+  "summary.md": "2ac972babe5cbad87e288ea60ea37c834b43328ca3a8385f8b6ee8d57563bf6a",
+  "README.md": "aa7f62758fc600064228c5cd20f8bb71daf03e618a1bd296d4c73f320ec61257",
   "datapackage.json": "3fab2bdb8508035854d036b2a9f4dd9a21e4d50436479a8b52a68ffc86efdae5",
-  "index.html": "3b0129fd8e33f0f3e01450f9c65b93b0bba29b03d783b5424bd684fdb42db4f8"
+  "index.html": "4a55574b9c1eb2049be40dc58a6c014017c002051c714216d2fc44479d7e5877"
  }
 }
