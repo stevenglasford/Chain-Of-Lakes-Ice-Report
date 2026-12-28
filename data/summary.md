@@ -1,10 +1,10 @@
 # Minneapolis Frozen Lakes Report: data summary
 
-Ice thickness measured by hand through drilled holes on the lakes, ponds, channels and lagoons of Minneapolis, Minnesota, USA, about weekly while the ice lasts. 1261 observations (1229 with a measured thickness) from 2024-12-26 to 2026-12-21, over 3 winters.
+Ice thickness measured by hand through drilled holes on the lakes, ponds, channels and lagoons of Minneapolis, Minnesota, USA, about weekly while the ice lasts. 1262 observations (1230 with a measured thickness) from 2024-12-26 to 2026-12-28, over 3 winters.
 
 Public domain (CC0 1.0). These are spot measurements at single drilled holes. Ice thickness varies a great deal over short distances and changes from day to day; a measurement here does not mean the ice is safe anywhere, including at the same spot later. Nothing in this dataset is safety advice.
 
-## Most recent measurements (2026-27 season, as of 2026-12-21)
+## Most recent measurements (2026-27 season, as of 2026-12-28)
 
 For each place, its most recent day with a measurement. Thickness in millimetres, inches in brackets. Change is the difference in the mean from the previous measured day, in millimetres.
 
@@ -16,7 +16,7 @@ For each place, its most recent day with a measurement. Thickness in millimetres
 | Lake Nokomis | 2026-12-21 | 1 | 76 (3.0) | 76 (3.0) | 76 (3.0) |  |  |
 | Lake of the Isles | 2026-12-21 | 1 | 68 (2.7) | 68 (2.7) | 68 (2.7) |  |  |
 | Loring Pond | 2026-12-21 | 1 | 87 (3.4) | 87 (3.4) | 87 (3.4) |  |  |
-| Powderhorn Lake | 2026-12-21 | 2 | 93 (3.7) | 94 (3.7) | 94 (3.7) |  |  |
+| Powderhorn Lake | 2026-12-28 | 1 | 123 (4.8) | 123 (4.8) | 123 (4.8) | +29 |  |
 
 ## Seasons
 
@@ -24,7 +24,7 @@ For each place, its most recent day with a measurement. Thickness in millimetres
 |---|---|---|---|---|---|---|---|
 | 2024-25 | 547 | 528 | 22 | 12 | 2024-12-26 | 2025-03-04 | 641 (25.2) |
 | 2025-26 | 705 | 692 | 16 | 21 | 2025-11-28 | 2026-03-11 | 597 (23.5) |
-| 2026-27 | 9 | 9 | 7 | 1 | 2026-12-21 | 2026-12-21 | 114 (4.5) |
+| 2026-27 | 10 | 10 | 7 | 2 | 2026-12-21 | 2026-12-28 | 123 (4.8) |
 
 ## Places
 
@@ -37,7 +37,7 @@ For each place, its most recent day with a measurement. Thickness in millimetres
 | Lake Nokomis | NK | 100 | 2024-12-26 | 2026-12-21 | 44.91035 | -93.24074 |
 | Loring Pond | PD | 97 | 2024-12-31 | 2026-12-21 | 44.96904 | -93.28441 |
 | Lake Hiawatha | HW | 75 | 2024-12-26 | 2026-12-21 | 44.92107 | -93.23636 |
-| Powderhorn Lake | PO | 2 | 2026-12-21 | 2026-12-21 | 44.94118 | -93.25548 |
+| Powderhorn Lake | PO | 3 | 2026-12-21 | 2026-12-28 | 44.94115 | -93.25546 |
 | Cedar Lake Channel | CH | 30 | 2025-01-14 | 2026-03-11 | 44.95646 | -93.31837 |
 | Lake Street Bridge | SB | 29 | 2025-01-07 | 2026-03-11 | 44.9493 | -93.30735 |
 | Kenilworth Lagoon | KG | 29 | 2025-01-14 | 2026-12-21 | 44.95495 | -93.3142 |

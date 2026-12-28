@@ -21435,5 +21435,22 @@
   "open_water": false,
   "comment": "",
   "flags": ""
+ },
+ {
+  "id": "mfl-1f4533445114",
+  "season": "2026-27",
+  "date": "2026-12-28",
+  "time": "",
+  "lake": "Powderhorn Lake",
+  "lake_code": "PO",
+  "latitude": 44.94109,
+  "longitude": -93.25542,
+  "thickness_mm": 123,
+  "thickness_in": 4.84,
+  "thickness_cm": 12.3,
+  "honeycomb_mm": null,
+  "open_water": false,
+  "comment": "",
+  "flags": ""
  }
 ]
